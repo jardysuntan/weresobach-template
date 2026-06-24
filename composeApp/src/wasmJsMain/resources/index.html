@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>We're so Bach</title>
+    <meta name="description" content="Plan trips, run games, and keep score with friends.">
+    <meta name="theme-color" content="#1A1A1A">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <!-- "black" = opaque dark status bar with app content BELOW it. The
+         previous "black-translucent" let the web canvas draw under the
+         status bar, which combined with viewport-fit=cover meant the
+         notch area covered real Compose UI (titles, back buttons). Opaque
+         status bar is the simpler fix that gets us a usable top edge
+         without wiring safe-area insets all the way into Compose. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="We're so Bach">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            /* dvh = dynamic viewport height; on iOS PWA standalone mode
+               100% misses the home-indicator area and 100vh is static —
+               dvh hugs the visible viewport even when the address bar /
+               home indicator chrome animates. */
+            height: 100dvh;
+            overflow: hidden;
+            /* Match Compose dark theme so any uncovered safe-area strips
+               (notch, home indicator) blend in instead of flashing white. */
+            background: #1A1A1A;
+        }
+        body {
+            /* Reserve the home-indicator strip so Compose buttons at the
+               bottom of the canvas don't sit on top of the iOS home
+               indicator. box-sizing: border-box subtracts the padding
+               from the 100dvh height instead of overflowing.
+               env(safe-area-inset-bottom) is ~34pt on notched devices,
+               0 on older iPhones / Android — automatic per-device. */
+            padding-bottom: env(safe-area-inset-bottom);
+            box-sizing: border-box;
+        }
+        #ComposeTarget {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+<canvas id="ComposeTarget"></canvas>
+<script src="composeApp.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+# Build
+build/
+.gradle/
+*.iml
+.idea/
+local.properties
+
+# Admin-only LLM bridge config (copied from BridgeConfig.template.kt; holds a bearer token)
+composeApp/src/commonMain/kotlin/com/weressobach/app/config/BridgeConfig.kt
+
+# Secrets — NEVER commit these (generate your own)
+release.keystore
+*.jks
+play-service-account.json
+*service-account*.json
+.playstore.json
+store-assets/reviewer-credentials.md
+*.p8
+*.p12
+.env
+.env.*
+
+# Build / tool caches
+.kotlin/
+.wrangler/
+.builds.json
+
+# Staging dirs
+_discord_uploads/
+
+# iOS
+iosApp/Pods/
+*.xcworkspace/
+# OS
+.DS_Store
+Thumbs.db
+
+# UI smoke test artifacts (per-run screenshots + OCR)
+tests/ui-smoke/runs/
+tests/playwright/node_modules/
+tests/playwright/test-results/
+tests/playwright/package-lock.json
+tests/ui-smoke/cron-runs/
+tests/ui-smoke/loop-runs/
+
+# Web-viewer test deps (committed package-lock, not node_modules)
+web-viewer/tests/node_modules/
+tests/e2e-llm-import/__pycache__/

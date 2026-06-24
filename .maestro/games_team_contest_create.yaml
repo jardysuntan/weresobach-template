@@ -1,0 +1,37 @@
+appId: com.weressobach.app
+name: Games — create a team contest with rules + topN
+tags:
+  - smoke
+  - olympics
+  - admin
+---
+- launchApp:
+    appId: com.weressobach.app
+    clearKeychain: false
+    stopApp: false
+
+- tapOn: "Settings"
+- tapOn: "Trip Setup"
+- tapOn: "Games"
+- tapOn: "Add"
+
+- tapOn: "Name"
+- inputText: "Maestro Beer Ball"
+
+- tapOn: "Description"
+- inputText: "8 players, 4v4"
+
+- tapOn: "Beer Ball"
+
+- tapOn: "Rules"
+- inputText: "Standard beer ball rules. Best of 3."
+
+# Toggle Team game
+- tapOn: "Team game"
+
+# Toggle Punish last
+- tapOn: "Punish last"
+
+- tapOn: "Save"
+
+- assertVisible: "Maestro Beer Ball"

@@ -1,0 +1,20 @@
+appId: com.weressobach.app
+name: Trip details edit - codes, dates, punishment text
+tags:
+  - smoke
+  - admin
+---
+- launchApp:
+    appId: com.weressobach.app
+    clearKeychain: false
+    stopApp: false
+
+- tapOn: "Settings"
+- tapOn: "Trip Setup"
+- tapOn: "Trip details"
+
+- tapOn: "Last-place punishment"
+- inputText: "Drink a shot of fireball"
+
+- tapOn: "Save"
+- assertVisible: "Saved"

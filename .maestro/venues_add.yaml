@@ -1,0 +1,27 @@
+appId: com.weressobach.app
+name: Venues editor - add a club venue
+tags:
+  - smoke
+  - admin
+---
+- launchApp:
+    appId: com.weressobach.app
+    clearKeychain: false
+    stopApp: false
+
+- tapOn: "Settings"
+- tapOn: "Trip Setup"
+- tapOn: "Venues"
+- tapOn: "Add"
+
+- tapOn: "Name"
+- inputText: "Maestro Test Club"
+
+- tapOn: "nightclub"
+
+- tapOn: "Address"
+- inputText: "123 Test St, Las Vegas"
+
+- tapOn: "Add"
+
+- assertVisible: "Maestro Test Club"

@@ -1,0 +1,45 @@
+appId: com.weressobach.app
+name: Olympics solo award - end-to-end
+tags:
+  - smoke
+  - olympics
+---
+# Award places on a solo contest → assert points appear on the trip-wide
+# Olympics leaderboard at the top of the Games tab.
+#
+# Pre-state: app on a trip with at least one active contest (Smash Bros / Beer
+# Die / etc.) and at least 3 crew members.
+
+- launchApp:
+    appId: com.weressobach.app
+    clearKeychain: false
+    stopApp: false
+
+# Land on the Games tab.
+- tapOn:
+    text: "Games"
+    index: 0
+
+# Confirm the leaderboard card is visible (it lives at the very top now).
+- assertVisible: "Olympics Leaderboard"
+
+# Pick the first active contest and tap "Award Places".
+- tapOn: "Award Places"
+
+# Pick a crew member for 1st / 2nd / 3rd. Tags rely on the dialog showing
+# all crew chips; first three tap by-text picks the first three guests.
+- tapOn: "1st"
+# Long-press the first guest chip — index disambiguates if names overlap.
+- tapOn:
+    text: ".*"
+    index: 0
+    optional: true
+
+# Confirm the dialog header is visible — proves we got into the right place.
+- assertVisible: "Award places"
+
+# Award button finalizes.
+- tapOn: "Award"
+
+# Assert the leaderboard now shows points (default Mario Kart 1st = 15).
+- assertVisible: "15 pts"

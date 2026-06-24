@@ -1,0 +1,40 @@
+appId: com.weressobach.app
+name: Quick-add via AI - sparkle button on Itinerary
+tags:
+  - smoke
+  - ai
+  - integration
+---
+# Walks the one-tap AI path: Itinerary tab → "Add activity" sparkle icon →
+# DocImportScreen → paste a free-text line → Submit → assert the bridge
+# classified it into events[] and ReviewImportScreen surfaced the venue name.
+#
+# REQUIRES: bridge running locally and reachable from sim (BridgeClient
+# defaults to 127.0.0.1:8100). Without it, the extract call fails and the
+# error banner shows instead of the review screen — that's still a useful
+# regression signal but the assertion below will fail. Tag: integration.
+
+- launchApp:
+    appId: com.weressobach.app
+    clearKeychain: false
+    stopApp: false
+
+- tapOn:
+    text: "Itinerary"
+    index: 0
+
+# Sparkle "+" — Compose pushes contentDescription="Add activity" to UIA.
+- tapOn: "Add activity"
+
+# DocImportScreen — the big paste field is labeled "Trip document text".
+- tapOn: "Trip document text"
+- inputText: "Clubbing at Hakkasan on May 27 2026 at 11pm, dressy attire"
+
+# Submit — button label is "Extract with LLM".
+- tapOn: "Extract with LLM"
+
+# After bridge round-trip we land on ReviewImportScreen. Wait + assert the
+# AI pulled out the venue name.
+- assertVisible:
+    text: "Hakkasan"
+    timeout: 15000

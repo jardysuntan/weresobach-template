@@ -1,0 +1,34 @@
+appId: com.weressobach.app
+name: Crew editor - full field add (instagram, dates, activity flags)
+tags:
+  - smoke
+  - admin
+---
+- launchApp:
+    appId: com.weressobach.app
+    clearKeychain: false
+    stopApp: false
+
+- tapOn: "Settings"
+- tapOn: "Trip Setup"
+- tapOn: "Crew"
+- tapOn: "Add"
+
+- tapOn: "Name"
+- inputText: "Maestro Test Guest"
+
+- tapOn: "Nickname"
+- inputText: "Maestro"
+
+- tapOn: "Instagram handle"
+- inputText: "@maestro_test"
+
+- tapOn: "Arrival"
+- inputText: "2026-05-27"
+
+- tapOn: "Departure"
+- inputText: "2026-05-29"
+
+- tapOn: "Add"
+
+- assertVisible: "Maestro Test Guest"

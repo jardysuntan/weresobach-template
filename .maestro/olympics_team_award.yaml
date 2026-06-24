@@ -1,0 +1,52 @@
+appId: com.weressobach.app
+name: Olympics team award - manage teams + award places
+tags:
+  - smoke
+  - olympics
+  - teams
+---
+# Set up two teams on a team-game contest, award 1st/2nd, assert team
+# leaderboard reflects per-team totals.
+#
+# Pre-state: app on a trip that has a team-game contest (isTeamGame=true)
+# already created via the admin Games editor. Teams may be empty.
+
+- launchApp:
+    appId: com.weressobach.app
+    clearKeychain: false
+    stopApp: false
+
+- tapOn:
+    text: "Games"
+    index: 0
+
+# Open Manage teams on the team contest.
+- tapOn: "Manage teams"
+
+# Add team A
+- tapOn: "Team name"
+- inputText: "Alpha"
+- tapOn: "Color hex"
+- inputText: "FF5722"
+# Pick first two crew chips as members
+- tapOn: "Add team"
+
+# Add team B (dialog stays open)
+- tapOn: "Team name"
+- inputText: "Bravo"
+- tapOn: "Color hex"
+- inputText: "1976D2"
+- tapOn: "Add team"
+
+- tapOn: "Done"
+
+# Award places between teams
+- tapOn: "Award Places"
+- tapOn: "Alpha"
+- tapOn: "Bravo"
+- tapOn: "Award"
+
+# Switch leaderboard to team mode
+- tapOn: "Teams"
+- assertVisible: "Alpha"
+- assertVisible: "Bravo"

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Reset password · WereSoBach</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px -apple-system, system-ui, sans-serif; max-width: 400px; margin: 3rem auto; padding: 0 1.2rem; }
+    h1 { font-size: 1.3rem; margin-bottom: .4rem; }
+    p { margin: .4rem 0 1rem; opacity: .8; }
+    input { width: 100%; padding: .7rem; margin: .3rem 0; font-size: 1rem; box-sizing: border-box; border: 1px solid #999; border-radius: 6px; background: transparent; color: inherit; }
+    button { padding: .7rem 1.2rem; font-size: 1rem; background: #1a73e8; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    .msg { margin-top: 1rem; padding: .7rem; border-radius: 6px; font-size: .95rem; }
+    .err { background: #fde7e7; color: #8b0000; }
+    .ok { background: #e7f6ea; color: #0a6b2c; }
+  </style>
+</head>
+<body>
+  <h1>Reset your WereSoBach password</h1>
+  <div id="app"><p>Loading…</p></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const app = document.getElementById('app');
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    const errDesc = hash.get('error_description');
+    const access = hash.get('access_token');
+    const refresh = hash.get('refresh_token');
+    const type = hash.get('type');
+
+    if (errDesc) {
+      app.innerHTML = `<div class="msg err">${decodeURIComponent(errDesc).replace(/\+/g, ' ')}.<br>Open the app and request a new password reset link.</div>`;
+    } else if (access && type === 'recovery') {
+      app.innerHTML = `
+        <p>Enter your new password below.</p>
+        <input type="password" id="pw" minlength="8" placeholder="At least 8 characters" autofocus>
+        <button id="go">Save new password</button>
+        <div id="out"></div>`;
+      const go = document.getElementById('go');
+      const pwEl = document.getElementById('pw');
+      const out = document.getElementById('out');
+      const submit = async () => {
+        const pw = pwEl.value;
+        if (pw.length < 8) { out.className = 'msg err'; out.textContent = 'Password must be at least 8 characters.'; return; }
+        go.disabled = true;
+        out.className = 'msg'; out.textContent = 'Saving…';
+        const { error: sessErr } = await sb.auth.setSession({ access_token: access, refresh_token: refresh || '' });
+        if (sessErr) { out.className = 'msg err'; out.textContent = sessErr.message; go.disabled = false; return; }
+        const { error } = await sb.auth.updateUser({ password: pw });
+        if (error) { out.className = 'msg err'; out.textContent = error.message; go.disabled = false; return; }
+        out.className = 'msg ok'; out.textContent = 'Password updated. You can close this tab and sign in on the app.';
+      };
+      go.onclick = submit;
+      pwEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+    } else {
+      app.innerHTML = `<div class="msg err">No recovery token found in this URL.<br>Open the link directly from your password-reset email.</div>`;
+    }
+  </script>
+</body>
+</html>

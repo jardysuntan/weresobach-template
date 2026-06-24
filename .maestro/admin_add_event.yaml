@@ -1,0 +1,54 @@
+appId: com.weressobach.app
+name: Admin add event - manual path
+tags:
+  - smoke
+  - admin
+---
+# Walks the manual fallback: Settings → Trip Setup → Itinerary → Add a clubbing
+# event → assert it lands on the Itinerary tab. This is the path users take
+# when the AI Doc-import misses an activity (e.g. a clubbing night the LLM
+# didn't pick up).
+#
+# Pre-state required: app is launched, signed in, on a trip (currentTripId set,
+# past JoinCode and Auth gates).
+
+- launchApp:
+    appId: com.weressobach.app
+    clearKeychain: false
+    stopApp: false
+
+# In case the app started on a different tab, jump to Itinerary so the test
+# is independent of last-used tab state.
+- tapOn:
+    text: "Itinerary"
+    index: 0
+
+- tapOn: "Settings"
+- tapOn: "Trip Setup"
+- tapOn: "Itinerary"
+- tapOn: "Add"
+
+- tapOn: "Title"
+- inputText: "Maestro Clubbing Test"
+
+- tapOn: "Date"
+- inputText: "2026-05-27"
+
+- tapOn: "Start"
+- inputText: "23:00"
+
+- tapOn: "club"
+
+# Confirm the dialog. The dialog's confirm button is also labeled "Add".
+- tapOn: "Add"
+
+- assertVisible: "Maestro Clubbing Test"
+
+# Back twice → tap Itinerary tab → confirm event renders.
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn:
+    text: "Itinerary"
+    index: 0
+
+- assertVisible: "Maestro Clubbing Test"

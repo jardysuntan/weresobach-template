@@ -1,0 +1,31 @@
+appId: com.weressobach.app
+name: Housing add stay + manage rooms
+tags:
+  - smoke
+  - admin
+---
+- launchApp:
+    appId: com.weressobach.app
+    clearKeychain: false
+    stopApp: false
+
+- tapOn: "Settings"
+- tapOn: "Trip Setup"
+- tapOn: "Housing"
+- tapOn: "Add"
+
+# Need at least one venue created already; skip flow if none.
+- tapOn: "hotel"
+
+- tapOn: "Check-in"
+- inputText: "2026-05-27"
+- tapOn: "Check-out"
+- inputText: "2026-05-29"
+- tapOn: "Confirmation"
+- inputText: "MAESTRO-TEST-001"
+
+- tapOn: "Add"
+- assertVisible: "MAESTRO-TEST-001"
+    optional: true
+
+- assertVisible: "stay"

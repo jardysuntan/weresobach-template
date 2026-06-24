@@ -1,0 +1,26 @@
+appId: com.weressobach.app
+name: Decisions add a vote
+tags:
+  - smoke
+  - admin
+---
+- launchApp:
+    appId: com.weressobach.app
+    clearKeychain: false
+    stopApp: false
+
+- tapOn: "Settings"
+- tapOn: "Trip Setup"
+- tapOn: "Decisions"
+- tapOn: "Add"
+
+- tapOn: "Question"
+- inputText: "Where for dinner Friday?"
+
+- tapOn: "Options"
+- inputText: "Hakkasan\nNobu\nCrustacean"
+
+- tapOn: "Add"
+
+- assertVisible: "Where for dinner Friday?"
+- assertVisible: "3 options"
